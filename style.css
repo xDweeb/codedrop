@@ -44,7 +44,9 @@ a {
 .language-pill,
 .code-toolbar,
 .file-label,
+.toolbar-actions,
 .copy-button,
+.refresh-button,
 .page-footer,
 .sync-info,
 .teacher-link {
@@ -256,6 +258,77 @@ h1 {
   transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
+.toolbar-actions {
+  gap: 8px;
+}
+
+.refresh-button {
+  min-height: 36px;
+  gap: 7px;
+  justify-content: center;
+  padding: 0 11px;
+  border: 1px solid #39445f;
+  border-radius: 7px;
+  background: #1b2437;
+  color: #d3ddf5;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.refresh-button:hover:not(:disabled) {
+  border-color: #65769d;
+  background: #26324a;
+}
+
+.refresh-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.refresh-button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.refresh-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.refresh-button[aria-busy="true"] .refresh-icon {
+  animation: refresh-spin 800ms linear infinite;
+}
+
+@keyframes refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.refresh-result {
+  color: #9ba8c4;
+  font-size: 11px;
+}
+
+.refresh-result:empty {
+  display: none;
+}
+
+.refresh-result[data-state="updated"] {
+  color: #6bdbb2;
+}
+
+.refresh-result[data-state="error"] {
+  color: #ff9ba5;
+}
+
 .copy-button:hover {
   border-color: #7894ff;
   background: #6b89f5;
@@ -266,6 +339,8 @@ h1 {
 }
 
 .copy-button:focus-visible,
+.refresh-button:focus-visible,
+.theme-button:focus-visible,
 a:focus-visible,
 .code-scroll:focus-visible {
   outline: 2px solid #91a8ff;
@@ -456,6 +531,29 @@ a:focus-visible,
   color: #46536e;
 }
 
+.light-theme .refresh-button {
+  border-color: #d1d9e9;
+  background: #fff;
+  color: #46536e;
+}
+
+.light-theme .refresh-button:hover:not(:disabled) {
+  border-color: #9cadd0;
+  background: #f1f4fb;
+}
+
+.light-theme .refresh-result {
+  color: #5d6880;
+}
+
+.light-theme .refresh-result[data-state="updated"] {
+  color: #187653;
+}
+
+.light-theme .refresh-result[data-state="error"] {
+  color: #b13e4a;
+}
+
 .light-theme .language-pill {
   background: #fff;
 }
@@ -571,8 +669,22 @@ a:focus-visible,
 
   .code-toolbar {
     min-height: 54px;
+    flex-wrap: wrap;
+    gap: 8px;
     padding-right: 11px;
     padding-left: 14px;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .refresh-result {
+    order: 3;
+    flex: 1 0 100%;
+    text-align: right;
   }
 
   .code-scroll {
@@ -617,5 +729,9 @@ a:focus-visible,
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .refresh-button[aria-busy="true"] .refresh-icon {
+    animation: none;
   }
 }
