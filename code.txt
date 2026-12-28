@@ -3,18 +3,22 @@ var Movement = pc.createScript('movement');
 Movement.prototype.update = function(dt) {
     var speed = 3;
 
+    // Left
     if (this.app.keyboard.isPressed(pc.KEY_LEFT)) {
         this.entity.translate(-speed * dt, 0, 0);
     }
 
+    // Right
     if (this.app.keyboard.isPressed(pc.KEY_RIGHT)) {
         this.entity.translate(speed * dt, 0, 0);
     }
 
+    // Forward
     if (this.app.keyboard.isPressed(pc.KEY_UP)) {
         this.entity.translate(0, 0, -speed * dt);
     }
 
+    // Backward
     if (this.app.keyboard.isPressed(pc.KEY_DOWN)) {
         this.entity.translate(0, 0, speed * dt);
     }
