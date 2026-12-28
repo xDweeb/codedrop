@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1020">
+    <meta name="description" content="CodeDrop by xdweb — drop, copy, and code.">
+    <title>CodeDrop — Drop. Copy. Code.</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="CodeDrop home">
+          <img class="brand-icon" src="assets/logo.svg" alt="">
+          <span class="brand-name">CodeDrop</span>
+          <span class="brand-by">by xdweb</span>
+        </a>
+        <div class="topbar-tools">
+          <button class="theme-button" id="theme-button" type="button" aria-pressed="false" aria-label="Switch to light mode">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.5"></circle>
+              <path d="M10 1.8v1.5M10 16.7v1.5M18.2 10h-1.5M3.3 10H1.8m14-5.8-1.1 1.1M5.3 14.7l-1.1 1.1m11.6 0-1.1-1.1M5.3 5.3 4.2 4.2"></path>
+            </svg>
+          </button>
+          <div class="connection" id="connection" data-state="loading" role="status" aria-live="polite">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connection-text">Connecting…</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="lesson-heading" aria-labelledby="lesson-title">
+        <div class="lesson-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> CLASSROOM CODE</p>
+          <h1 id="lesson-title">Today’s lesson</h1>
+          <p class="lesson-subtitle">The latest code from your teacher, ready to copy.</p>
+        </div>
+        <div class="language-pill">
+          <span class="language-dot" aria-hidden="true"></span>
+          <span id="language-label">JavaScript</span>
+        </div>
+      </section>
+
+      <section class="code-panel" aria-label="Lesson code">
+        <div class="code-toolbar">
+          <div class="file-label">
+            <span class="file-icon" aria-hidden="true">‹›</span>
+            <span>lesson-code</span>
+            <span class="file-extension">.txt</span>
+          </div>
+          <button class="copy-button" id="copy-button" type="button">
+            <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="7" y="6" width="9" height="11" rx="2"></rect>
+              <path d="M13 6V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h2"></path>
+            </svg>
+            <span id="copy-label">Copy Code</span>
+          </button>
+        </div>
+        <div class="code-scroll" id="code-scroll" tabindex="0" aria-label="Read-only lesson code">
+          <pre class="code-content" id="code-content"><code id="code-lines" aria-live="polite"><span class="placeholder">Loading lesson code…</span></code></pre>
+        </div>
+        <div class="update-notice" id="update-notice" role="status" aria-live="polite">
+          <span class="notice-dot" aria-hidden="true"></span>
+          <span>New code is ready</span>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <div class="sync-info">
+          <span class="sync-icon" aria-hidden="true">↻</span>
+          <span id="sync-text">Checking for updates every 5 seconds</span>
+          <span class="footer-separator" aria-hidden="true">·</span>
+          <span id="updated-text">Waiting for code</span>
+        </div>
+        <a class="teacher-link" href="https://github.com/xDweeb/codedrop/edit/main/code.txt" target="_blank" rel="noopener noreferrer">
+          Teacher? Edit code <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+
+      <p class="cache-note">Updates may take a little time to appear because of GitHub caching.</p>
+    </main>
+  </body>
+</html>
