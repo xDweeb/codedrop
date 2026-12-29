@@ -34,9 +34,11 @@ Both values are optional. The site uses its built-in defaults if the file cannot
 
 ## Automatic synchronization
 
-The page checks the repository's `main` branch `code.txt` every five seconds. It adds a cache-busting query parameter to each request and only redraws the code when the file contents have changed. A failed request leaves the last successfully loaded code on screen. An empty `code.txt` is a valid update.
+While the page is visible, it checks `code.txt` and `config.json` on `main` every five seconds. Requests bypass the browser cache and use a unique query parameter to reduce intermediary caching. Polling pauses while the tab is hidden, resumes immediately when it becomes active, and checks immediately when connectivity returns. Only one check runs at a time; a newer manual request cancels an older one. Failed code requests keep the last successfully loaded code on screen and retry with backoff, up to once per minute.
 
-Synchronization is not guaranteed to be instant: GitHub and browser caching can delay when a commit becomes visible. The page reports connection status and the time the currently displayed version was fetched.
+The **Refresh** button requests the latest available code immediately and reports whether the code changed, was already current, or could not be fetched. A successful check updates the last-sync time even when the code is unchanged. When the raw file source is unavailable, the page makes a GitHub API request for the `main` commit and tries the file at that immutable commit SHA. This fallback is limited to once per 15 minutes per browser and shared across same-origin tabs when local storage is available; normal five-second polling does not consume GitHub API requests.
+
+GitHub Pages, `raw.githubusercontent.com`, and other CDN/browser layers may cache content, so a commit is not guaranteed to appear instantly, even after a manual refresh. A raw-file response observed during development advertised a five-minute cache lifetime; unique query parameters reduce cache reuse but cannot control every CDN layer. The API fallback is also subject to GitHub's unauthenticated rate limits and may not be available during an outage or rate limiting. The site has no credentials and does not promise instantaneous synchronization. The theme preference is saved locally when browser storage is available.
 
 ## Customize branding or repository
 
